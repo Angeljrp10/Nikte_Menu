@@ -5,264 +5,116 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f1ead8">
 <title>Nikté — Menú</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/portada.jpg">
 <style>
-:root{
-  --olive:#7d8352;
-  --olive-soft:#8f946b;
-  --cream:#fdfcf6;
-  --band:#efece0;
-  --stripe:#f1ead8;
-  --brown:#86675d;
-  --ease:cubic-bezier(.22,1,.36,1);
-  --mx:0;--my:0;
-}
+:root{--olive:#7d8352;--cream:#fdfcf6;--ease:cubic-bezier(.22,1,.36,1);--nav:64px}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-body{
-  font-family:"Libre Baskerville",Georgia,serif;
-  color:var(--olive-soft);
-  background:repeating-linear-gradient(90deg,#fff 0 28px,var(--stripe) 28px 56px);
-  background-size:56px 100%;
-  animation:stripes 24s linear infinite;
-}
-@keyframes stripes{to{background-position:112px 0}}
+body{font-family:Georgia,"Times New Roman",serif;background:repeating-linear-gradient(90deg,#fff 0 28px,#f1ead8 28px 56px);color:var(--olive)}
 
-/* Decoración */
-.decor{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.d{position:absolute;opacity:0;transition:opacity 1s ease,transform .6s var(--ease);will-change:transform}
-.d-tl{top:0;left:0;width:clamp(190px,46vw,360px);aspect-ratio:1;transform:translate(calc(var(--mx)*8px),calc(var(--my)*8px))}
-.d-br{bottom:0;right:0;width:clamp(190px,46vw,360px);aspect-ratio:1;transform:translate(calc(var(--mx)*8px),calc(var(--my)*8px)) scale(-1,-1)}
-.d-l{top:0;left:0;height:100%;width:clamp(70px,15vw,150px);transform:translateX(calc(var(--mx)*6px))}
-.d-r{top:0;right:0;height:100%;width:clamp(70px,15vw,150px);transform:translateX(calc(var(--mx)*6px)) scaleX(-1)}
-.d-top{top:0;left:0;width:100%;height:24dvh;transform:translateY(calc(var(--my)*4px))}
-body[data-view="menu"] .d-tl,body[data-view="menu"] .d-br{opacity:1}
-body[data-view="cover"] .d-l,body[data-view="cover"] .d-r,body[data-view="cover"] .d-top{opacity:1}
-.grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow 1s cubic-bezier(.3,1.5,.5,1) var(--d,0s) both}
-.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out var(--sd,0s) infinite alternate}
-@keyframes grow{from{transform:scale(0) rotate(-20deg)}to{transform:none}}
-@keyframes sway{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+.stage{position:fixed;left:0;right:0;top:0;bottom:calc(var(--nav) + env(safe-area-inset-bottom))}
+.page{position:absolute;inset:0;display:flex;overflow:hidden;opacity:0;visibility:hidden;touch-action:pan-y;
+  transition:opacity .6s ease,transform .9s var(--ease),visibility 0s .9s}
+.page.before{transform:translateX(-18%)}
+.page.after{transform:translateX(18%)}
+.page.active{opacity:1;visibility:visible;transform:none;transition-delay:.1s,.1s,0s}
+.page.zoom{overflow:auto;touch-action:auto;-webkit-overflow-scrolling:touch}
 
-/* Layout */
-.app{position:relative;height:100dvh;display:flex;flex-direction:column;align-items:center;
-  padding:max(clamp(14px,3dvh,28px),env(safe-area-inset-top)) 0 max(14px,env(safe-area-inset-bottom));gap:clamp(10px,2dvh,18px)}
-.frame{flex:1;min-height:0;width:min(88vw,540px);max-height:880px;padding:clamp(8px,1.6vw,12px);
-  background:var(--band);border:3px solid var(--olive);border-radius:999px;
-  box-shadow:0 18px 50px rgba(90,95,50,.18);animation:frameIn 1.1s var(--ease) both}
-@keyframes frameIn{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
-.card{position:relative;height:100%;background:var(--cream);border:3px solid var(--olive);border-radius:999px;overflow:hidden}
-.stage{position:absolute;inset:0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pbg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) saturate(1.1);opacity:.75;pointer-events:none}
+.page.zoom .pbg{position:fixed}
 
-.page{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
-  padding:clamp(48px,11dvh,110px) 13% clamp(40px,8dvh,90px);
-  opacity:0;visibility:hidden;
-  transition:opacity .6s ease,transform .9s var(--ease),filter .6s ease,visibility 0s .9s}
-.page.before{transform:translateX(-14%) scale(.97);filter:blur(4px)}
-.page.after{transform:translateX(14%) scale(.97);filter:blur(4px)}
-.page.active{opacity:1;visibility:visible;transform:none;filter:none;transition-delay:.12s,.12s,.12s,0s}
+.page img{position:relative;margin:auto;display:block;max-width:100%;max-height:100%;width:auto;height:auto;
+  object-fit:contain;cursor:zoom-in;user-select:none;-webkit-user-drag:none;
+  box-shadow:0 20px 60px rgba(70,75,40,.22);
+  opacity:0;transform:translateY(24px) scale(.94);
+  transition:transform .9s var(--ease),opacity .7s ease}
+.page.active img.ready{opacity:1;transform:none;animation:float 7s ease-in-out 1.2s infinite alternate}
+.page.before img.ready{opacity:1;transform:translateX(-8%)}
+.page.after img.ready{opacity:1;transform:translateX(8%)}
+@keyframes float{from{transform:translateY(0) scale(1)}to{transform:translateY(-5px) scale(1.012)}}
+.page.zoom img{max-width:none;max-height:none;width:min(200vw,1131px);height:auto;cursor:zoom-out;animation:zoomIn .5s var(--ease) both;box-shadow:none}
+@keyframes zoomIn{from{opacity:.4;transform:scale(.85)}to{opacity:1;transform:none}}
 
-h2{font-weight:400;text-align:center;text-transform:uppercase;color:var(--olive);
-  font-size:clamp(1.9rem,8.4vw,3.2rem);line-height:.98;letter-spacing:.06em}
-.page.active h2{animation:title 1.2s var(--ease) .15s both}
-@keyframes title{from{opacity:0;letter-spacing:.3em;transform:translateY(-10px)}to{opacity:1;letter-spacing:.06em;transform:none}}
+.hint{position:fixed;left:50%;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 14px);transform:translate(-50%,10px);
+  background:rgba(125,131,82,.94);color:var(--cream);font-size:.8rem;padding:.55em 1.1em;border-radius:999px;
+  opacity:0;pointer-events:none;transition:opacity .5s,transform .6s var(--ease);white-space:nowrap}
+.hint.show{opacity:1;transform:translate(-50%,0)}
 
-.items{flex:1;width:100%;display:flex;flex-direction:column;justify-content:space-evenly;margin-top:2dvh}
-.item{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1rem;
-  font-size:clamp(12.5px,3.5vw,16px);line-height:1.5;
-  transition:transform .4s var(--ease)}
-.page.active .item{animation:rise .9s var(--ease) calc(.3s + var(--i)*.14s) both}
-@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-.item:hover{transform:translateX(4px)}
-.item h3{font-size:1.08em;font-weight:700;color:var(--olive)}
-.item p{color:var(--olive-soft)}
-.item b{color:var(--olive)}
-.item ul{list-style:none}
-.price{font-weight:700;font-size:1.1em;color:var(--olive);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
-.item:hover .price,.item:active .price{transform:scale(1.18)}
+.arrow{position:fixed;top:calc(50% - var(--nav)/2);width:52px;height:52px;margin-top:-26px;border-radius:50%;border:2px solid var(--olive);
+  background:rgba(253,252,246,.9);color:var(--olive);display:none;place-items:center;cursor:pointer;
+  transition:background .3s,color .3s,transform .35s var(--ease),opacity .3s}
+.arrow svg{width:22px;height:22px}
+.arrow:hover{background:var(--olive);color:var(--cream);transform:scale(1.1)}
+.arrow:active{transform:scale(.92)}
+.arrow[disabled]{opacity:0;pointer-events:none}
+#prev{left:max(16px,calc(50% - 400px))}
+#next{right:max(16px,calc(50% - 400px))}
+@media (hover:hover) and (min-width:700px){.arrow{display:grid}}
 
-/* Portada */
-.cover{justify-content:center;padding-top:6dvh}
-.logo{position:relative;padding-left:clamp(14px,5vw,30px)}
-.logo-text{font-family:"Dancing Script",cursive;font-weight:600;color:var(--brown);
-  font-size:clamp(4.2rem,22vw,7.4rem);line-height:1}
-.page.active .logo-text{animation:logo 1.4s var(--ease) .3s both}
-@keyframes logo{from{opacity:0;filter:blur(10px);transform:translateY(24px) scale(.96)}to{opacity:1;filter:none;transform:none}}
-.sprig{position:absolute;left:-4%;top:-34%;width:clamp(48px,15vw,92px);overflow:visible}
-.sprig path,.sprig line{fill:none;stroke:#5f6a3a;stroke-width:1.3;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240}
-.sprig circle{fill:#cdbf8a;opacity:0;transform-box:fill-box;transform-origin:center}
-.page.active .sprig path,.page.active .sprig line{animation:draw 1.6s ease .6s forwards}
-.page.active .sprig circle{animation:pop .5s cubic-bezier(.3,1.8,.5,1) 1.8s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
-.tagline{margin-top:clamp(6px,1.5dvh,14px);font-size:clamp(.72rem,2.6vw,.95rem);color:var(--brown);font-weight:700;transform:rotate(-2deg)}
-.page.active .tagline{animation:rise 1s var(--ease) 1.1s both}
-.cta{margin-top:clamp(26px,7dvh,60px);font:inherit;font-size:clamp(.78rem,2.7vw,.92rem);color:var(--olive);
-  background:transparent;border:2px solid var(--olive);border-radius:999px;padding:.7em 1.6em;cursor:pointer;
-  display:inline-flex;align-items:center;gap:.6em;transition:background .35s,color .35s,transform .35s var(--ease)}
-.page.active .cta{animation:rise 1s var(--ease) 1.4s both}
-.cta:hover{background:var(--olive);color:var(--cream);transform:translateY(-2px)}
-.cta:active{transform:scale(.96)}
-.cta svg{width:1em;height:1em;animation:nudge 1.6s ease-in-out infinite}
-@keyframes nudge{50%{transform:translateX(5px)}}
-
-/* Navegación */
-.tabs{display:flex;gap:6px;padding:5px;background:rgba(253,252,246,.92);border:2px solid var(--olive);border-radius:999px;
-  backdrop-filter:blur(6px);animation:rise 1s var(--ease) .8s both;--i:0}
-.tab{font:inherit;font-size:clamp(.68rem,2.5vw,.85rem);color:var(--olive);background:transparent;border:0;border-radius:999px;
+.tabs{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 10px);transform:translateX(-50%);display:flex;gap:6px;padding:5px;
+  background:rgba(253,252,246,.94);border:2px solid var(--olive);border-radius:999px;backdrop-filter:blur(6px);
+  animation:tabsIn 1s var(--ease) .5s both;z-index:5}
+@keyframes tabsIn{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translateX(-50%)}}
+.tab{font:inherit;font-size:clamp(.7rem,2.6vw,.86rem);color:var(--olive);background:transparent;border:0;border-radius:999px;
   padding:.55em 1em;cursor:pointer;transition:background .4s var(--ease),color .4s,transform .3s var(--ease)}
 .tab:hover{transform:translateY(-1px)}
 .tab:active{transform:scale(.94)}
 .tab.on{background:var(--olive);color:var(--cream)}
 :focus-visible{outline:3px solid #b9bf74;outline-offset:2px}
-
-@media (min-width:900px){
-  .frame{width:min(60vw,560px)}
-  .item{font-size:16px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
-  .sprig path,.sprig line{stroke-dashoffset:0}
-  .sprig circle{opacity:1}
-}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
 </style>
 </head>
-<body data-view="cover">
+<body>
 
-<div class="decor" aria-hidden="true">
-  <svg class="d d-top" id="dTop" viewBox="0 0 1000 240" preserveAspectRatio="xMidYMin slice"></svg>
-  <svg class="d d-l" id="dL" viewBox="0 0 140 900" preserveAspectRatio="xMinYMid slice"></svg>
-  <svg class="d d-r" id="dR" viewBox="0 0 140 900" preserveAspectRatio="xMinYMid slice"></svg>
-  <svg class="d d-tl" id="dTL" viewBox="0 0 300 300"></svg>
-  <svg class="d d-br" id="dBR" viewBox="0 0 300 300"></svg>
-</div>
-
-<main class="app">
-  <div class="frame">
-    <div class="card">
-      <div class="stage" id="stage">
-
-        <section class="page cover active" id="portada" aria-label="Portada">
-          <div class="logo">
-            <svg class="sprig" viewBox="0 0 120 190" aria-hidden="true">
-              <path d="M18 188C20 140 26 90 44 40"/>
-              <line x1="44" y1="40" x2="14" y2="14"/><line x1="44" y1="40" x2="28" y2="4"/>
-              <line x1="44" y1="40" x2="46" y2="0"/><line x1="44" y1="40" x2="64" y2="6"/>
-              <line x1="44" y1="40" x2="78" y2="20"/><line x1="44" y1="40" x2="74" y2="40"/>
-              <circle cx="14" cy="14" r="4"/><circle cx="28" cy="4" r="4"/><circle cx="46" cy="0" r="4"/>
-              <circle cx="64" cy="6" r="4"/><circle cx="78" cy="20" r="4"/><circle cx="74" cy="40" r="4"/>
-            </svg>
-            <div class="logo-text">Nikté</div>
-          </div>
-          <p class="tagline">Dónde florece el sabor</p>
-          <button class="cta" id="start">Ver menú
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-        </section>
-
-        <section class="page after" id="bebidas" aria-label="Menú bebidas" inert>
-          <h2>Menú<br>Bebidas</h2>
-          <div class="items">
-            <article class="item" style="--i:0"><div><h3>Café de olla</h3><p>Taza con sabor tradicional, incluye refil</p></div><span class="price">$40</span></article>
-            <article class="item" style="--i:1"><div><h3>Limonada de fresa</h3><p>Natural y refrescante</p></div><span class="price">$60</span></article>
-            <article class="item" style="--i:2"><div><h3>Naranjada</h3><p>Extracto de naranja natural refrescante</p></div><span class="price">$50</span></article>
-          </div>
-        </section>
-
-        <section class="page after" id="dulce" aria-label="Menú dulce" inert>
-          <h2>Menú<br>Dulce</h2>
-          <div class="items">
-            <article class="item" style="--i:0"><div><h3>Torre de hotcakes</h3><p>Sabor de vainilla y chocolate (4 pzas) con capaz de frosting de queso crema acompañados de salsa de frutos rojos o jarabe de chocolate y fruta natural.</p></div><span class="price">$120</span></article>
-            <article class="item" style="--i:1"><div><h3>Waffles</h3><p>De vainilla acompañados de frosting de queso crema, salsa de frutos rojos o jarabe de chocolate, fruta natural y bola de helado de vainilla.</p></div><span class="price">$150</span></article>
-          </div>
-        </section>
-
-        <section class="page after" id="salado" aria-label="Menú salado" inert>
-          <h2>Menú<br>Salado</h2>
-          <div class="items">
-            <article class="item" style="--i:0"><div><h3>Baguette Español</h3><p>En su interior con jamón serrano, lechuga, fresa laminada y cherrys asados con salsa pesto.</p></div><span class="price">$140</span></article>
-            <article class="item" style="--i:1"><div><h3>Chilaquiles</h3><p>Verdes o rojos al gusto acompañados de una cama de frijoles, cebolla, crema y queso.</p><b>Proteínas:</b><ul><li>Arrachera</li><li>Pollo</li><li>Huevo al gusto</li></ul></div><span class="price">$135</span></article>
-            <article class="item" style="--i:2"><div><h3>Huevos rancheros</h3><p>Huevo estrellado al término de su preferencia, salsa verde o roja sobre una tortilla refrita acompañados de frijoles, cebolla, crema y queso.</p></div><span class="price">$90</span></article>
-          </div>
-        </section>
-
-      </div>
-    </div>
-  </div>
-
-  <nav class="tabs" role="tablist" aria-label="Secciones">
-    <button class="tab on" role="tab" aria-selected="true">Portada</button>
-    <button class="tab" role="tab" aria-selected="false">Bebidas</button>
-    <button class="tab" role="tab" aria-selected="false">Dulce</button>
-    <button class="tab" role="tab" aria-selected="false">Salado</button>
-  </nav>
+<main class="stage" id="stage">
+  <section class="page active" id="portada" aria-label="Portada">
+    <div class="pbg" style="background-image:url(img/portada.jpg)"></div>
+    <img src="img/portada.jpg" alt="Nikté. Dónde florece el sabor" decoding="async" fetchpriority="high">
+  </section>
+  <section class="page after" id="bebidas" aria-label="Menú bebidas" inert>
+    <div class="pbg" style="background-image:url(img/bebidas.jpg)"></div>
+    <img src="img/bebidas.jpg" alt="Menú de bebidas: Café de olla $40, Limonada de fresa $60, Naranjada $50" decoding="async">
+  </section>
+  <section class="page after" id="dulce" aria-label="Menú dulce" inert>
+    <div class="pbg" style="background-image:url(img/dulce.jpg)"></div>
+    <img src="img/dulce.jpg" alt="Menú dulce: Torre de hotcakes $120, Waffles $150" decoding="async">
+  </section>
+  <section class="page after" id="salado" aria-label="Menú salado" inert>
+    <div class="pbg" style="background-image:url(img/salado.jpg)"></div>
+    <img src="img/salado.jpg" alt="Menú salado: Baguette Español $140, Chilaquiles $135, Huevos rancheros $90" decoding="async">
+  </section>
 </main>
+
+<div class="hint" id="hint">Toca el menú para ampliar</div>
+
+<button class="arrow" id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button class="arrow" id="next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+
+<nav class="tabs" role="tablist" aria-label="Secciones">
+  <button class="tab on" role="tab" aria-selected="true">Portada</button>
+  <button class="tab" role="tab" aria-selected="false">Bebidas</button>
+  <button class="tab" role="tab" aria-selected="false">Dulce</button>
+  <button class="tab" role="tab" aria-selected="false">Salado</button>
+</nav>
 
 <script>
 (() => {
-  /* ---------- Decoración ---------- */
-  const greens = ['#a3ab5a','#8a9548','#bcc27a','#6f7d3d','#c9cf8c','#7b8a4a'];
-  const LEAF = 'M0 0C-6-4-22-6-20-20C-18-30-6-30 0-42C6-30 18-30 20-20C22-6 6-4 0 0Z';
-  const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
-
-  const leaf = (r, x, y, rot, sc, i) => {
-    const c = greens[Math.floor(r() * greens.length)];
-    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)}) scale(${sc.toFixed(2)})">
-      <g class="grow" style="--d:${(0.2 + r() * 1.3).toFixed(2)}s"><g class="${i % 2 ? 'sway' : ''}" style="--sd:${(r() * 4).toFixed(2)}s">
-      <path d="${LEAF}" fill="${c}"/><path d="M0 0V-34" stroke="rgba(255,255,255,.3)" stroke-width="1.2" fill="none"/></g></g></g>`;
-  };
-  const flower = (r, x, y) => {
-    let s = '';
-    for (let k = 0; k < 6; k++) {
-      const a = r() * 6.28, d = r() * 10;
-      s += `<circle cx="${(x + Math.cos(a) * d).toFixed(1)}" cy="${(y + Math.sin(a) * d).toFixed(1)}" r="${(3 + r() * 4).toFixed(1)}" fill="${r() > .5 ? '#f6e3c3' : '#efd3a9'}"/>`;
-    }
-    return `<g class="grow" style="--d:${(1 + r()).toFixed(2)}s">${s}</g>`;
-  };
-  const stem = d => `<path d="${d}" stroke="#6f7d3d" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
-
-  const corner = (el, seed) => {
-    const r = rng(seed); let s = stem('M-10 70C50 60 100 30 175 -10') + stem('M-10 160C40 140 95 105 125 55') + stem('M-10 250C20 200 60 150 70 100');
-    for (let i = 0, n = 0; n < 36 && i < 400; i++) {
-      const x = r() * 300, y = r() * 300;
-      if (x + y > 320) continue;
-      s += leaf(r, x, y, r() * 360, 0.7 + r() * 0.9, n++);
-    }
-    for (let k = 0; k < 6; k++) { const x = r() * 200, y = r() * 200; if (x + y < 240) s += flower(r, x, y); }
-    el.innerHTML = s;
-  };
-  const side = (el, seed) => {
-    const r = rng(seed); let s = stem('M20 -10C70 200 10 400 60 600S30 800 50 910');
-    for (let i = 0; i < 44; i++) s += leaf(r, 140 * Math.pow(r(), 1.7), r() * 900, r() * 360, 0.7 + r() * 0.9, i);
-    for (let k = 0; k < 8; k++) s += flower(r, 120 * Math.pow(r(), 1.5), r() * 900);
-    el.innerHTML = s;
-  };
-  const top = (el, seed) => {
-    const r = rng(seed); let s = '';
-    for (let i = 0; i < 10; i++) {
-      const x0 = 40 + i * 100 + r() * 40, len = 50 + r() * 150;
-      s += `<path d="M${x0} -5C${x0 + 14} ${len * .3} ${x0 - 14} ${len * .6} ${x0 + 3} ${len}" stroke="#8fb06b" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>`;
-      for (let y = 18, k = 0; y < len; y += 22, k++) {
-        s += leaf(r, x0 + Math.sin(y / 30) * 7, y, (k % 2 ? 55 : -55) + r() * 20, 0.32 + r() * 0.16, k);
-      }
-    }
-    el.innerHTML = s;
-  };
-  corner(dTL, 7); corner(dBR, 19); side(dL, 31); side(dR, 47); top(dTop, 5);
-
-  addEventListener('pointermove', e => {
-    document.documentElement.style.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(3));
-    document.documentElement.style.setProperty('--my', (e.clientY / innerHeight - .5).toFixed(3));
-  }, { passive: true });
-
-  /* ---------- Navegación ---------- */
   const pages = [...document.querySelectorAll('.page')];
   const tabs = [...document.querySelectorAll('.tab')];
-  const ids = pages.map(p => p.id);
-  const N = pages.length;
+  const ids = pages.map(p => p.id), N = pages.length;
+  const hint = document.getElementById('hint');
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
   let cur = Math.max(0, ids.indexOf(location.hash.slice(1)));
-  let locked = false;
+  let locked = false, hintShown = false;
+
+  pages.forEach(p => {
+    const img = p.querySelector('img');
+    const ok = () => img.classList.add('ready');
+    img.complete ? ok() : img.addEventListener('load', ok);
+  });
+
+  const zoomed = () => pages[cur].classList.contains('zoom');
+  const unzoom = () => pages.forEach(p => p.classList.remove('zoom'));
 
   const render = () => {
     pages.forEach((p, i) => {
@@ -272,33 +124,54 @@ h2{font-weight:400;text-align:center;text-transform:uppercase;color:var(--olive)
       p.inert = i !== cur;
     });
     tabs.forEach((t, i) => { t.classList.toggle('on', i === cur); t.setAttribute('aria-selected', i === cur); });
-    document.body.dataset.view = cur === 0 ? 'cover' : 'menu';
+    prev.disabled = cur === 0; next.disabled = cur === N - 1;
+    if (cur > 0 && !hintShown) {
+      hintShown = true;
+      setTimeout(() => hint.classList.add('show'), 900);
+      setTimeout(() => hint.classList.remove('show'), 4200);
+    }
   };
   const go = n => {
     n = Math.max(0, Math.min(N - 1, n));
     if (n === cur || locked) return;
     locked = true; setTimeout(() => locked = false, 650);
-    cur = n; render();
+    unzoom(); cur = n; render();
     history.replaceState(null, '', '#' + ids[n]);
   };
 
   tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
-  document.getElementById('start').addEventListener('click', () => go(1));
+  prev.addEventListener('click', () => go(cur - 1));
+  next.addEventListener('click', () => go(cur + 1));
+
+  pages.forEach(p => p.querySelector('img').addEventListener('click', () => {
+    if (p !== pages[cur]) return;
+    hint.classList.remove('show');
+    p.classList.toggle('zoom');
+    if (p.classList.contains('zoom')) {
+      requestAnimationFrame(() => {
+        p.scrollLeft = (p.scrollWidth - p.clientWidth) / 2;
+        p.scrollTop = 0;
+      });
+    }
+  }));
 
   const stage = document.getElementById('stage');
   let sx = 0, sy = 0, down = false;
-  stage.addEventListener('pointerdown', e => { down = true; sx = e.clientX; sy = e.clientY; });
+  stage.addEventListener('pointerdown', e => { down = !zoomed(); sx = e.clientX; sy = e.clientY; });
   stage.addEventListener('pointerup', e => {
     if (!down) return; down = false;
     const dx = e.clientX - sx, dy = e.clientY - sy;
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) go(cur + (dx < 0 ? 1 : -1));
   });
   stage.addEventListener('pointercancel', () => down = false);
+
   addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(cur + 1);
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') go(cur - 1);
+    if (e.key === 'ArrowRight') go(cur + 1);
+    if (e.key === 'ArrowLeft') go(cur - 1);
+    if (e.key === 'Escape') unzoom();
   });
   addEventListener('wheel', e => {
+    if (zoomed()) return;
     const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
     if (Math.abs(d) > 30) go(cur + (d > 0 ? 1 : -1));
   }, { passive: true });
