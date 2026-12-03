@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nikté | Dónde florece el sabor</title>
+  
+  <!-- Tipografías clásicas y manuscritas de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-cream: #FAF8F2;
+      --bg-stripe: #F1EDE1;
+      --card-bg: #FCFBF7;
+      --olive-main: #787D62;
+      --olive-dark: #5E634B;
+      --olive-light: #A3A88E;
+      --brown-brand: #7A6356;
+      --text-body: #6E7259;
+      --gold-accent: #C5B388;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Lora', serif;
+      color: var(--text-body);
+      background-color: var(--bg-cream);
+      background-image: repeating-linear-gradient(
+        90deg,
+        var(--bg-cream) 0px,
+        var(--bg-cream) 26px,
+        var(--bg-stripe) 26px,
+        var(--bg-stripe) 52px
+      );
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 2rem 1rem 4rem;
+    }
+
+    /* Contenedor principal */
+    .wrapper {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* Decoración botánica SVG flotante */
+    .botanical-corner {
+      position: fixed;
+      width: 190px;
+      height: 190px;
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0.85;
+      animation: breeze 6s ease-in-out infinite alternate;
+    }
+
+    .botanical-top-left {
+      top: -15px;
+      left: -15px;
+      transform-origin: top left;
+    }
+
+    .botanical-bottom-right {
+      bottom: -15px;
+      right: -15px;
+      transform: rotate(180deg);
+      transform-origin: center;
+      animation: breeze-reverse 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes breeze {
+      0% { transform: rotate(0deg) scale(1); }
+      100% { transform: rotate(3.5deg) scale(1.03); }
+    }
+
+    @keyframes breeze-reverse {
+      0% { transform: rotate(180deg) scale(1); }
+      100% { transform: rotate(183.5deg) scale(1.03); }
+    }
+
+    /* Tarjeta con forma de arco/píldora y doble borde como en el diseño */
+    .arch-card {
+      background: var(--card-bg);
+      border: 3px solid var(--olive-main);
+      border-radius: 220px;
+      padding: 10px;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 18px 40px rgba(94, 99, 75, 0.10);
+      opacity: 0;
+      transform: translateY(35px) scale(0.98);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .arch-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .arch-inner {
+      border: 1.5px solid var(--olive-light);
+      border-radius: 210px;
+      padding: 4.5rem 3.2rem;
+      position: relative;
+    }
+
+    /* Portada Hero */
+    .hero-card {
+      text-align: center;
+    }
+
+    .hero-card .arch-inner {
+      padding: 6rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-flower {
+      width: 64px;
+      height: 64px;
+      margin-bottom: -14px;
+      margin-left: -135px;
+      animation: floatFlower 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatFlower {
+      from { transform: translateY(0px) rotate(-4deg); }
+      to { transform: translateY(-5px) rotate(3deg); }
+    }
+
+    .brand-title {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(4.8rem, 13vw, 7.2rem);
+      color: var(--brown-brand);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 10px rgba(122, 99, 86, 0.08);
+    }
+
+    .brand-slogan {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--olive-dark);
+      letter-spacing: 1.5px;
+      margin-top: 0.4rem;
+    }
+
+    /* Barra de navegación / filtros sticky */
+    .filter-bar {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      background: rgba(252, 251, 247, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 0.75rem 1.2rem;
+      border-radius: 50px;
+      border: 1.5px solid var(--olive-light);
+      box-shadow: 0 8px 24px rgba(94, 99, 75, 0.12);
+      margin-bottom: 2.2rem;
+    }
+
+    .filter-btn {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 0.45rem 1.2rem;
+      border-radius: 30px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--olive-dark);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn:hover {
+      background: var(--bg-stripe);
+      transform: translateY(-1px);
+    }
+
+    .filter-btn.active {
+      background: var(--olive-main);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(120, 125, 98, 0.3);
+    }
+
+    /* Encabezados de sección */
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header span {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: 5px;
+      color: var(--olive-main);
+      line-height: 1.1;
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 1.5px;
+      background: var(--olive-light);
+      margin: 0.9rem auto 0;
+    }
+
+    /* Platillos y bebidas */
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.1rem;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.5rem;
+      padding: 1rem 1.2rem;
+      border-radius: 16px;
+      border-bottom: 1px dashed rgba(163, 168, 142, 0.45);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    .menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .menu-item:hover {
+      transform: translateX(6px);
+      background-color: rgba(241, 237, 225, 0.55);
+      box-shadow: 0 6px 18px rgba(120, 125, 98, 0.08);
+    }
+
+    .item-info {
+      flex: 1;
+    }
+
+    .item-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--olive-dark);
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .item-desc {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--text-body);
+    }
+
+    .protein-box {
+      margin-top: 0.65rem;
+      padding-left: 0.85rem;
+      border-left: 2px solid var(--olive-light);
+      font-size: 0.93rem;
+    }
+
+    .protein-box strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--olive-dark);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .protein-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.3rem;
+    }
+
+    .tag {
+      background: var(--bg-stripe);
+      border: 1px solid var(--olive-light);
+      color: var(--olive-dark);
+      padding: 0.15rem 0.65rem;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .menu-item:hover .tag {
+      background: var(--olive-main);
+      color: #fff;
+    }
+
+    .item-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--olive-dark);
+      white-space: nowrap;
+      padding-top: 0.1rem;
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .menu-item:hover .item-price {
+      transform: scale(1.08);
+      color: var(--brown-brand);
+    }
+
+    .hidden-section {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--olive-dark);
+      margin-top: 1rem;
+      opacity: 0.85;
+    }
+
+    /* Adaptación a celulares */
+    @media (max-width: 640px) {
+      .arch-card {
+        border-radius: 110px;
+      }
+      .arch-inner {
+        border-radius: 102px;
+        padding: 3.5rem 1.4rem;
+      }
+      .hero-card .arch-inner {
+        padding: 4.5rem 1.2rem;
+      }
+      .brand-flower {
+        margin-left: -105px;
+        width: 50px;
+        height: 50px;
+      }
+      .botanical-corner {
+        width: 120px;
+        height: 120px;
+      }
+      .menu-item {
+        padding: 0.85rem 0.6rem;
+        gap: 0.8rem;
+      }
+      .section-header span {
+        font-size: 1.8rem;
+        letter-spacing: 3px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hojas botánicas decorativas en esquinas -->
+  <svg class="botanical-corner botanical-top-left" viewBox="0 0 200 200" fill="none">
+    <path d="M10 180 C30 110, 80 50, 185 15" stroke="#8A9173" stroke-width="2" fill="none"/>
+    <path d="M45 110 C25 95, 20 75, 40 65 C55 75, 55 95, 45 110Z" fill="#A5AD8E" opacity="0.75"/>
+    <path d="M85 72 C75 50, 85 30, 105 35 C110 52, 98 65, 85 72Z" fill="#8C9475" opacity="0.8"/>
+    <path d="M125 45 C125 22, 145 12, 160 24 C155 40, 138 46, 125 45Z" fill="#B5BCA0" opacity="0.8"/>
+    <path d="M62 95 C82 98, 95 112, 85 125 C70 120, 62 108, 62 95Z" fill="#99A182" opacity="0.7"/>
+    <path d="M105 60 C125 65, 135 80, 122 92 C108 86, 102 72, 105 60Z" fill="#7D8567" opacity="0.65"/>
+    <circle cx="95" cy="82" r="4" fill="#F3EED9"/>
+    <circle cx="102" cy="77" r="3.5" fill="#E8DFC5"/>
+    <circle cx="55" cy="122" r="4" fill="#F3EED9"/>
+  </svg>
+
+  <svg class="botanical-corner botanical-bottom-right" viewBox="0 0 200 200" fill="none">
+    <path d="M10 180 C30 110, 80 50, 185 15" stroke="#8A9173" stroke-width="2" fill="none"/>
+    <path d="M45 110 C25 95, 20 75, 40 65 C55 75, 55 95, 45 110Z" fill="#A5AD8E" opacity="0.75"/>
+    <path d="M85 72 C75 50, 85 30, 105 35 C110 52, 98 65, 85 72Z" fill="#8C9475" opacity="0.8"/>
+    <path d="M125 45 C125 22, 145 12, 160 24 C155 40, 138 46, 125 45Z" fill="#B5BCA0" opacity="0.8"/>
+    <path d="M62 95 C82 98, 95 112, 85 125 C70 120, 62 108, 62 95Z" fill="#99A182" opacity="0.7"/>
+    <circle cx="95" cy="82" r="4" fill="#F3EED9"/>
+    <circle cx="55" cy="122" r="4" fill="#F3EED9"/>
+  </svg>
+
+  <main class="wrapper">
+
+    <!-- PORTADA -->
+    <section class="arch-card hero-card reveal">
+      <div class="arch-inner">
+        <!-- Detalle floral sobre la N -->
+        <svg class="brand-flower" viewBox="0 0 80 80" fill="none">
+          <path d="M40 72 C38 50, 32 32, 22 18" stroke="#7A6356" stroke-width="1.3"/>
+          <path d="M36 45 C42 32, 50 24, 60 18" stroke="#7A6356" stroke-width="1.1"/>
+          <path d="M38 52 C30 40, 20 34, 12 30" stroke="#7A6356" stroke-width="1.1"/>
+          <circle cx="22" cy="18" r="3" fill="#9AA182"/>
+          <circle cx="34" cy="14" r="2.8" fill="#B5BCA0"/>
+          <circle cx="46" cy="15" r="3" fill="#8C9475"/>
+          <circle cx="60" cy="18" r="2.8" fill="#A5AD8E"/>
+          <circle cx="12" cy="30" r="2.5" fill="#9AA182"/>
+          <circle cx="52" cy="27" r="2.5" fill="#C4C9B2"/>
+        </svg>
+        <h1 class="brand-title">Nikté</h1>
+        <p class="brand-slogan">Dónde florece el sabor</p>
+      </div>
+    </section>
+
+    <!-- FILTROS DE NAVEGACIÓN -->
+    <nav class="filter-bar" aria-label="Categorías del menú">
+      <button class="filter-btn active" data-filter="all">Todo el menú</button>
+      <button class="filter-btn" data-filter="salado">Salado</button>
+      <button class="filter-btn" data-filter="dulce">Dulce</button>
+      <button class="filter-btn" data-filter="bebidas">Bebidas</button>
+    </nav>
+
+    <!-- MENÚ SALADO -->
+    <section class="arch-card menu-section reveal" data-category="salado">
+      <div class="arch-inner">
+        <div class="section-header">
+          <span>MENÚ</span>
+          <span>SALADO</span>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="menu-list">
+          <article class="menu-item">
+            <div class="item-info">
+              <h2 class="item-title">Baguette Español</h2>
+              <p class="item-desc">
+                En su interior con jamón serrano, lechuga, fresa laminada y cherrys asados con salsa pesto.
+              </p>
+            </div>
+            <div class="item-price">$140</div>
+          </article>
+
+          <article class="menu-item">
+            <div class="item-info">
+              <h2 class="item-title">Chilaquiles</h2>
+              <p class="item-desc">
+                Verdes o rojos al gusto acompañados de una cama de frijoles, cebolla, crema y queso.
+              </p>
+              <div class="protein-box">
+                <strong>Proteínas a elegir:</strong>
+                <div class="protein-tags">
+                  <span class="tag">Arrachera</span>
+                  <span class="tag">Pollo</span>
+                  <span class="tag">Huevo al gusto</span>
+                </div>
+              </div>
+            </div>
+            <div class="item-price">$135</div>
+          </article>
+
+          <article class="menu-item">
+            <div class="item-info">
+              <h2 class="item-title">Huevos rancheros</h2>
+              <p class="item-desc">
+                Huevo estrellado al término de su preferencia, salsa verde o roja sobre una tortilla refrita acompañados de frijoles, cebolla, crema y queso.
+              </p>
+            </div>
+            <div class="item-price">$90</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENÚ DULCE -->
+    <section class="arch-card menu-section reveal" data-category="dulce">
+      <div class="arch-inner">
+        <div class="section-header">
+          <span>MENÚ</span>
+          <span>DULCE</span>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="menu-list">
+          <article class="menu-item">
+            <div class="item-info">
+              <h2 class="item-title">Torre de hotcakes</h2>
+              <p class="item-desc">
+                Sabor de vainilla y chocolate (4 pzas) con capas de frosting de queso crema acompañados de salsa de frutos rojos o jarabe de chocolate y fruta natural.
+              </p>
+            </div>
+            <div class="item-price">$120</div>
+          </article>
+
+          <article class="menu-item">
+            <div class="item-info">
+              <h2 class="item-title">Waffles</h2>
+              <p class="item-desc">
+                De vainilla acompañados de frosting de queso crema, salsa de frutos rojos o jarabe de chocolate, fruta natural y bola de helado de vainilla.
+              </p>
+            </div>
+            <div class="item-price">$150</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENÚ BEBIDAS -->
+    <section class="arch-card menu-section reveal" data-category="bebidas">
+      <div class="arch-inner">
+        <div class="section-header">
+          <span>MENÚ</span>
+          <span>BEBIDAS</span>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="menu-list">
+          <article class="menu-item">
+            <div class="item-info">
+              <h2 class="item-title">Café de olla</h2>
+              <p class="item-desc">Taza con sabor tradicional, incluye refil.</p>
+            </div>
+            <div class="item-price">$40</div>
+          </article>
+
+          <article class="menu-item">
+            <div class="item-info">
+              <h2 class="item-title">Limonada de fresa</h2>
+              <p class="item-desc">Natural y refrescante.</p>
+            </div>
+            <div class="item-price">$60</div>
+          </article>
+
+          <article class="menu-item">
+            <div class="item-info">
+              <h2 class="item-title">Naranjada</h2>
+              <p class="item-desc">Extracto de naranja natural refrescante.</p>
+            </div>
+            <div class="item-price">$50</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Nikté — Dónde florece el sabor</p>
+    </footer>
+
+  </main>
+
+  <script>
+    // 1. Animación de aparición al hacer scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // 2. Filtrado animado por categoría
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const menuSections = document.querySelectorAll('.menu-section');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const selected = btn.dataset.filter;
+
+        menuSections.forEach((section) => {
+          if (selected === 'all' || section.dataset.category === selected) {
+            section.classList.remove('hidden-section');
+            section.classList.remove('visible');
+            requestAnimationFrame(() => {
+              setTimeout(() => section.classList.add('visible'), 30);
+            });
+          } else {
+            section.classList.add('hidden-section');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
