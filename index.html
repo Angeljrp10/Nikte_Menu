@@ -1,600 +1,310 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nikté | Dónde florece el sabor</title>
-  
-  <!-- Tipografías clásicas y manuscritas de Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f1ead8">
+<title>Nikté — Menú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --olive:#7d8352;
+  --olive-soft:#8f946b;
+  --cream:#fdfcf6;
+  --band:#efece0;
+  --stripe:#f1ead8;
+  --brown:#86675d;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --mx:0;--my:0;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{
+  font-family:"Libre Baskerville",Georgia,serif;
+  color:var(--olive-soft);
+  background:repeating-linear-gradient(90deg,#fff 0 28px,var(--stripe) 28px 56px);
+  background-size:56px 100%;
+  animation:stripes 24s linear infinite;
+}
+@keyframes stripes{to{background-position:112px 0}}
 
-  <style>
-    :root {
-      --bg-cream: #FAF8F2;
-      --bg-stripe: #F1EDE1;
-      --card-bg: #FCFBF7;
-      --olive-main: #787D62;
-      --olive-dark: #5E634B;
-      --olive-light: #A3A88E;
-      --brown-brand: #7A6356;
-      --text-body: #6E7259;
-      --gold-accent: #C5B388;
-    }
+/* Decoración */
+.decor{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.d{position:absolute;opacity:0;transition:opacity 1s ease,transform .6s var(--ease);will-change:transform}
+.d-tl{top:0;left:0;width:clamp(190px,46vw,360px);aspect-ratio:1;transform:translate(calc(var(--mx)*8px),calc(var(--my)*8px))}
+.d-br{bottom:0;right:0;width:clamp(190px,46vw,360px);aspect-ratio:1;transform:translate(calc(var(--mx)*8px),calc(var(--my)*8px)) scale(-1,-1)}
+.d-l{top:0;left:0;height:100%;width:clamp(70px,15vw,150px);transform:translateX(calc(var(--mx)*6px))}
+.d-r{top:0;right:0;height:100%;width:clamp(70px,15vw,150px);transform:translateX(calc(var(--mx)*6px)) scaleX(-1)}
+.d-top{top:0;left:0;width:100%;height:24dvh;transform:translateY(calc(var(--my)*4px))}
+body[data-view="menu"] .d-tl,body[data-view="menu"] .d-br{opacity:1}
+body[data-view="cover"] .d-l,body[data-view="cover"] .d-r,body[data-view="cover"] .d-top{opacity:1}
+.grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow 1s cubic-bezier(.3,1.5,.5,1) var(--d,0s) both}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out var(--sd,0s) infinite alternate}
+@keyframes grow{from{transform:scale(0) rotate(-20deg)}to{transform:none}}
+@keyframes sway{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+/* Layout */
+.app{position:relative;height:100dvh;display:flex;flex-direction:column;align-items:center;
+  padding:max(clamp(14px,3dvh,28px),env(safe-area-inset-top)) 0 max(14px,env(safe-area-inset-bottom));gap:clamp(10px,2dvh,18px)}
+.frame{flex:1;min-height:0;width:min(88vw,540px);max-height:880px;padding:clamp(8px,1.6vw,12px);
+  background:var(--band);border:3px solid var(--olive);border-radius:999px;
+  box-shadow:0 18px 50px rgba(90,95,50,.18);animation:frameIn 1.1s var(--ease) both}
+@keyframes frameIn{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
+.card{position:relative;height:100%;background:var(--cream);border:3px solid var(--olive);border-radius:999px;overflow:hidden}
+.stage{position:absolute;inset:0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 
-    html {
-      scroll-behavior: smooth;
-    }
+.page{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  padding:clamp(48px,11dvh,110px) 13% clamp(40px,8dvh,90px);
+  opacity:0;visibility:hidden;
+  transition:opacity .6s ease,transform .9s var(--ease),filter .6s ease,visibility 0s .9s}
+.page.before{transform:translateX(-14%) scale(.97);filter:blur(4px)}
+.page.after{transform:translateX(14%) scale(.97);filter:blur(4px)}
+.page.active{opacity:1;visibility:visible;transform:none;filter:none;transition-delay:.12s,.12s,.12s,0s}
 
-    body {
-      font-family: 'Lora', serif;
-      color: var(--text-body);
-      background-color: var(--bg-cream);
-      background-image: repeating-linear-gradient(
-        90deg,
-        var(--bg-cream) 0px,
-        var(--bg-cream) 26px,
-        var(--bg-stripe) 26px,
-        var(--bg-stripe) 52px
-      );
-      min-height: 100vh;
-      overflow-x: hidden;
-      padding: 2rem 1rem 4rem;
-    }
+h2{font-weight:400;text-align:center;text-transform:uppercase;color:var(--olive);
+  font-size:clamp(1.9rem,8.4vw,3.2rem);line-height:.98;letter-spacing:.06em}
+.page.active h2{animation:title 1.2s var(--ease) .15s both}
+@keyframes title{from{opacity:0;letter-spacing:.3em;transform:translateY(-10px)}to{opacity:1;letter-spacing:.06em;transform:none}}
 
-    /* Contenedor principal */
-    .wrapper {
-      max-width: 760px;
-      margin: 0 auto;
-      position: relative;
-    }
+.items{flex:1;width:100%;display:flex;flex-direction:column;justify-content:space-evenly;margin-top:2dvh}
+.item{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1rem;
+  font-size:clamp(12.5px,3.5vw,16px);line-height:1.5;
+  transition:transform .4s var(--ease)}
+.page.active .item{animation:rise .9s var(--ease) calc(.3s + var(--i)*.14s) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.item:hover{transform:translateX(4px)}
+.item h3{font-size:1.08em;font-weight:700;color:var(--olive)}
+.item p{color:var(--olive-soft)}
+.item b{color:var(--olive)}
+.item ul{list-style:none}
+.price{font-weight:700;font-size:1.1em;color:var(--olive);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.item:hover .price,.item:active .price{transform:scale(1.18)}
 
-    /* Decoración botánica SVG flotante */
-    .botanical-corner {
-      position: fixed;
-      width: 190px;
-      height: 190px;
-      pointer-events: none;
-      z-index: 10;
-      opacity: 0.85;
-      animation: breeze 6s ease-in-out infinite alternate;
-    }
+/* Portada */
+.cover{justify-content:center;padding-top:6dvh}
+.logo{position:relative;padding-left:clamp(14px,5vw,30px)}
+.logo-text{font-family:"Dancing Script",cursive;font-weight:600;color:var(--brown);
+  font-size:clamp(4.2rem,22vw,7.4rem);line-height:1}
+.page.active .logo-text{animation:logo 1.4s var(--ease) .3s both}
+@keyframes logo{from{opacity:0;filter:blur(10px);transform:translateY(24px) scale(.96)}to{opacity:1;filter:none;transform:none}}
+.sprig{position:absolute;left:-4%;top:-34%;width:clamp(48px,15vw,92px);overflow:visible}
+.sprig path,.sprig line{fill:none;stroke:#5f6a3a;stroke-width:1.3;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240}
+.sprig circle{fill:#cdbf8a;opacity:0;transform-box:fill-box;transform-origin:center}
+.page.active .sprig path,.page.active .sprig line{animation:draw 1.6s ease .6s forwards}
+.page.active .sprig circle{animation:pop .5s cubic-bezier(.3,1.8,.5,1) 1.8s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
+.tagline{margin-top:clamp(6px,1.5dvh,14px);font-size:clamp(.72rem,2.6vw,.95rem);color:var(--brown);font-weight:700;transform:rotate(-2deg)}
+.page.active .tagline{animation:rise 1s var(--ease) 1.1s both}
+.cta{margin-top:clamp(26px,7dvh,60px);font:inherit;font-size:clamp(.78rem,2.7vw,.92rem);color:var(--olive);
+  background:transparent;border:2px solid var(--olive);border-radius:999px;padding:.7em 1.6em;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.6em;transition:background .35s,color .35s,transform .35s var(--ease)}
+.page.active .cta{animation:rise 1s var(--ease) 1.4s both}
+.cta:hover{background:var(--olive);color:var(--cream);transform:translateY(-2px)}
+.cta:active{transform:scale(.96)}
+.cta svg{width:1em;height:1em;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
 
-    .botanical-top-left {
-      top: -15px;
-      left: -15px;
-      transform-origin: top left;
-    }
+/* Navegación */
+.tabs{display:flex;gap:6px;padding:5px;background:rgba(253,252,246,.92);border:2px solid var(--olive);border-radius:999px;
+  backdrop-filter:blur(6px);animation:rise 1s var(--ease) .8s both;--i:0}
+.tab{font:inherit;font-size:clamp(.68rem,2.5vw,.85rem);color:var(--olive);background:transparent;border:0;border-radius:999px;
+  padding:.55em 1em;cursor:pointer;transition:background .4s var(--ease),color .4s,transform .3s var(--ease)}
+.tab:hover{transform:translateY(-1px)}
+.tab:active{transform:scale(.94)}
+.tab.on{background:var(--olive);color:var(--cream)}
+:focus-visible{outline:3px solid #b9bf74;outline-offset:2px}
 
-    .botanical-bottom-right {
-      bottom: -15px;
-      right: -15px;
-      transform: rotate(180deg);
-      transform-origin: center;
-      animation: breeze-reverse 7s ease-in-out infinite alternate;
-    }
-
-    @keyframes breeze {
-      0% { transform: rotate(0deg) scale(1); }
-      100% { transform: rotate(3.5deg) scale(1.03); }
-    }
-
-    @keyframes breeze-reverse {
-      0% { transform: rotate(180deg) scale(1); }
-      100% { transform: rotate(183.5deg) scale(1.03); }
-    }
-
-    /* Tarjeta con forma de arco/píldora y doble borde como en el diseño */
-    .arch-card {
-      background: var(--card-bg);
-      border: 3px solid var(--olive-main);
-      border-radius: 220px;
-      padding: 10px;
-      margin-bottom: 2.5rem;
-      box-shadow: 0 18px 40px rgba(94, 99, 75, 0.10);
-      opacity: 0;
-      transform: translateY(35px) scale(0.98);
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .arch-card.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .arch-inner {
-      border: 1.5px solid var(--olive-light);
-      border-radius: 210px;
-      padding: 4.5rem 3.2rem;
-      position: relative;
-    }
-
-    /* Portada Hero */
-    .hero-card {
-      text-align: center;
-    }
-
-    .hero-card .arch-inner {
-      padding: 6rem 2rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .brand-flower {
-      width: 64px;
-      height: 64px;
-      margin-bottom: -14px;
-      margin-left: -135px;
-      animation: floatFlower 4s ease-in-out infinite alternate;
-    }
-
-    @keyframes floatFlower {
-      from { transform: translateY(0px) rotate(-4deg); }
-      to { transform: translateY(-5px) rotate(3deg); }
-    }
-
-    .brand-title {
-      font-family: 'Alex Brush', cursive;
-      font-size: clamp(4.8rem, 13vw, 7.2rem);
-      color: var(--brown-brand);
-      font-weight: 400;
-      line-height: 1;
-      letter-spacing: 1px;
-      text-shadow: 0 2px 10px rgba(122, 99, 86, 0.08);
-    }
-
-    .brand-slogan {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--olive-dark);
-      letter-spacing: 1.5px;
-      margin-top: 0.4rem;
-    }
-
-    /* Barra de navegación / filtros sticky */
-    .filter-bar {
-      position: sticky;
-      top: 12px;
-      z-index: 20;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      background: rgba(252, 251, 247, 0.92);
-      backdrop-filter: blur(8px);
-      padding: 0.75rem 1.2rem;
-      border-radius: 50px;
-      border: 1.5px solid var(--olive-light);
-      box-shadow: 0 8px 24px rgba(94, 99, 75, 0.12);
-      margin-bottom: 2.2rem;
-    }
-
-    .filter-btn {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      padding: 0.45rem 1.2rem;
-      border-radius: 30px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--olive-dark);
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .filter-btn:hover {
-      background: var(--bg-stripe);
-      transform: translateY(-1px);
-    }
-
-    .filter-btn.active {
-      background: var(--olive-main);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(120, 125, 98, 0.3);
-    }
-
-    /* Encabezados de sección */
-    .section-header {
-      text-align: center;
-      margin-bottom: 2.8rem;
-    }
-
-    .section-header span {
-      display: block;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.2rem;
-      font-weight: 600;
-      letter-spacing: 5px;
-      color: var(--olive-main);
-      line-height: 1.1;
-    }
-
-    .section-divider {
-      width: 60px;
-      height: 1.5px;
-      background: var(--olive-light);
-      margin: 0.9rem auto 0;
-    }
-
-    /* Platillos y bebidas */
-    .menu-list {
-      display: flex;
-      flex-direction: column;
-      gap: 2.1rem;
-    }
-
-    .menu-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1.5rem;
-      padding: 1rem 1.2rem;
-      border-radius: 16px;
-      border-bottom: 1px dashed rgba(163, 168, 142, 0.45);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-                  background-color 0.35s ease,
-                  box-shadow 0.35s ease;
-    }
-
-    .menu-item:last-child {
-      border-bottom: none;
-    }
-
-    .menu-item:hover {
-      transform: translateX(6px);
-      background-color: rgba(241, 237, 225, 0.55);
-      box-shadow: 0 6px 18px rgba(120, 125, 98, 0.08);
-    }
-
-    .item-info {
-      flex: 1;
-    }
-
-    .item-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--olive-dark);
-      margin-bottom: 0.35rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .item-desc {
-      font-size: 0.98rem;
-      line-height: 1.6;
-      color: var(--text-body);
-    }
-
-    .protein-box {
-      margin-top: 0.65rem;
-      padding-left: 0.85rem;
-      border-left: 2px solid var(--olive-light);
-      font-size: 0.93rem;
-    }
-
-    .protein-box strong {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.05rem;
-      color: var(--olive-dark);
-      display: block;
-      margin-bottom: 0.2rem;
-    }
-
-    .protein-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 0.3rem;
-    }
-
-    .tag {
-      background: var(--bg-stripe);
-      border: 1px solid var(--olive-light);
-      color: var(--olive-dark);
-      padding: 0.15rem 0.65rem;
-      border-radius: 20px;
-      font-size: 0.82rem;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-
-    .menu-item:hover .tag {
-      background: var(--olive-main);
-      color: #fff;
-    }
-
-    .item-price {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--olive-dark);
-      white-space: nowrap;
-      padding-top: 0.1rem;
-      transition: transform 0.3s ease, color 0.3s ease;
-    }
-
-    .menu-item:hover .item-price {
-      transform: scale(1.08);
-      color: var(--brown-brand);
-    }
-
-    .hidden-section {
-      display: none;
-    }
-
-    footer {
-      text-align: center;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.05rem;
-      color: var(--olive-dark);
-      margin-top: 1rem;
-      opacity: 0.85;
-    }
-
-    /* Adaptación a celulares */
-    @media (max-width: 640px) {
-      .arch-card {
-        border-radius: 110px;
-      }
-      .arch-inner {
-        border-radius: 102px;
-        padding: 3.5rem 1.4rem;
-      }
-      .hero-card .arch-inner {
-        padding: 4.5rem 1.2rem;
-      }
-      .brand-flower {
-        margin-left: -105px;
-        width: 50px;
-        height: 50px;
-      }
-      .botanical-corner {
-        width: 120px;
-        height: 120px;
-      }
-      .menu-item {
-        padding: 0.85rem 0.6rem;
-        gap: 0.8rem;
-      }
-      .section-header span {
-        font-size: 1.8rem;
-        letter-spacing: 3px;
-      }
-    }
-  </style>
+@media (min-width:900px){
+  .frame{width:min(60vw,560px)}
+  .item{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
+  .sprig path,.sprig line{stroke-dashoffset:0}
+  .sprig circle{opacity:1}
+}
+</style>
 </head>
-<body>
+<body data-view="cover">
 
-  <!-- Hojas botánicas decorativas en esquinas -->
-  <svg class="botanical-corner botanical-top-left" viewBox="0 0 200 200" fill="none">
-    <path d="M10 180 C30 110, 80 50, 185 15" stroke="#8A9173" stroke-width="2" fill="none"/>
-    <path d="M45 110 C25 95, 20 75, 40 65 C55 75, 55 95, 45 110Z" fill="#A5AD8E" opacity="0.75"/>
-    <path d="M85 72 C75 50, 85 30, 105 35 C110 52, 98 65, 85 72Z" fill="#8C9475" opacity="0.8"/>
-    <path d="M125 45 C125 22, 145 12, 160 24 C155 40, 138 46, 125 45Z" fill="#B5BCA0" opacity="0.8"/>
-    <path d="M62 95 C82 98, 95 112, 85 125 C70 120, 62 108, 62 95Z" fill="#99A182" opacity="0.7"/>
-    <path d="M105 60 C125 65, 135 80, 122 92 C108 86, 102 72, 105 60Z" fill="#7D8567" opacity="0.65"/>
-    <circle cx="95" cy="82" r="4" fill="#F3EED9"/>
-    <circle cx="102" cy="77" r="3.5" fill="#E8DFC5"/>
-    <circle cx="55" cy="122" r="4" fill="#F3EED9"/>
-  </svg>
+<div class="decor" aria-hidden="true">
+  <svg class="d d-top" id="dTop" viewBox="0 0 1000 240" preserveAspectRatio="xMidYMin slice"></svg>
+  <svg class="d d-l" id="dL" viewBox="0 0 140 900" preserveAspectRatio="xMinYMid slice"></svg>
+  <svg class="d d-r" id="dR" viewBox="0 0 140 900" preserveAspectRatio="xMinYMid slice"></svg>
+  <svg class="d d-tl" id="dTL" viewBox="0 0 300 300"></svg>
+  <svg class="d d-br" id="dBR" viewBox="0 0 300 300"></svg>
+</div>
 
-  <svg class="botanical-corner botanical-bottom-right" viewBox="0 0 200 200" fill="none">
-    <path d="M10 180 C30 110, 80 50, 185 15" stroke="#8A9173" stroke-width="2" fill="none"/>
-    <path d="M45 110 C25 95, 20 75, 40 65 C55 75, 55 95, 45 110Z" fill="#A5AD8E" opacity="0.75"/>
-    <path d="M85 72 C75 50, 85 30, 105 35 C110 52, 98 65, 85 72Z" fill="#8C9475" opacity="0.8"/>
-    <path d="M125 45 C125 22, 145 12, 160 24 C155 40, 138 46, 125 45Z" fill="#B5BCA0" opacity="0.8"/>
-    <path d="M62 95 C82 98, 95 112, 85 125 C70 120, 62 108, 62 95Z" fill="#99A182" opacity="0.7"/>
-    <circle cx="95" cy="82" r="4" fill="#F3EED9"/>
-    <circle cx="55" cy="122" r="4" fill="#F3EED9"/>
-  </svg>
+<main class="app">
+  <div class="frame">
+    <div class="card">
+      <div class="stage" id="stage">
 
-  <main class="wrapper">
+        <section class="page cover active" id="portada" aria-label="Portada">
+          <div class="logo">
+            <svg class="sprig" viewBox="0 0 120 190" aria-hidden="true">
+              <path d="M18 188C20 140 26 90 44 40"/>
+              <line x1="44" y1="40" x2="14" y2="14"/><line x1="44" y1="40" x2="28" y2="4"/>
+              <line x1="44" y1="40" x2="46" y2="0"/><line x1="44" y1="40" x2="64" y2="6"/>
+              <line x1="44" y1="40" x2="78" y2="20"/><line x1="44" y1="40" x2="74" y2="40"/>
+              <circle cx="14" cy="14" r="4"/><circle cx="28" cy="4" r="4"/><circle cx="46" cy="0" r="4"/>
+              <circle cx="64" cy="6" r="4"/><circle cx="78" cy="20" r="4"/><circle cx="74" cy="40" r="4"/>
+            </svg>
+            <div class="logo-text">Nikté</div>
+          </div>
+          <p class="tagline">Dónde florece el sabor</p>
+          <button class="cta" id="start">Ver menú
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </section>
 
-    <!-- PORTADA -->
-    <section class="arch-card hero-card reveal">
-      <div class="arch-inner">
-        <!-- Detalle floral sobre la N -->
-        <svg class="brand-flower" viewBox="0 0 80 80" fill="none">
-          <path d="M40 72 C38 50, 32 32, 22 18" stroke="#7A6356" stroke-width="1.3"/>
-          <path d="M36 45 C42 32, 50 24, 60 18" stroke="#7A6356" stroke-width="1.1"/>
-          <path d="M38 52 C30 40, 20 34, 12 30" stroke="#7A6356" stroke-width="1.1"/>
-          <circle cx="22" cy="18" r="3" fill="#9AA182"/>
-          <circle cx="34" cy="14" r="2.8" fill="#B5BCA0"/>
-          <circle cx="46" cy="15" r="3" fill="#8C9475"/>
-          <circle cx="60" cy="18" r="2.8" fill="#A5AD8E"/>
-          <circle cx="12" cy="30" r="2.5" fill="#9AA182"/>
-          <circle cx="52" cy="27" r="2.5" fill="#C4C9B2"/>
-        </svg>
-        <h1 class="brand-title">Nikté</h1>
-        <p class="brand-slogan">Dónde florece el sabor</p>
+        <section class="page after" id="bebidas" aria-label="Menú bebidas" inert>
+          <h2>Menú<br>Bebidas</h2>
+          <div class="items">
+            <article class="item" style="--i:0"><div><h3>Café de olla</h3><p>Taza con sabor tradicional, incluye refil</p></div><span class="price">$40</span></article>
+            <article class="item" style="--i:1"><div><h3>Limonada de fresa</h3><p>Natural y refrescante</p></div><span class="price">$60</span></article>
+            <article class="item" style="--i:2"><div><h3>Naranjada</h3><p>Extracto de naranja natural refrescante</p></div><span class="price">$50</span></article>
+          </div>
+        </section>
+
+        <section class="page after" id="dulce" aria-label="Menú dulce" inert>
+          <h2>Menú<br>Dulce</h2>
+          <div class="items">
+            <article class="item" style="--i:0"><div><h3>Torre de hotcakes</h3><p>Sabor de vainilla y chocolate (4 pzas) con capaz de frosting de queso crema acompañados de salsa de frutos rojos o jarabe de chocolate y fruta natural.</p></div><span class="price">$120</span></article>
+            <article class="item" style="--i:1"><div><h3>Waffles</h3><p>De vainilla acompañados de frosting de queso crema, salsa de frutos rojos o jarabe de chocolate, fruta natural y bola de helado de vainilla.</p></div><span class="price">$150</span></article>
+          </div>
+        </section>
+
+        <section class="page after" id="salado" aria-label="Menú salado" inert>
+          <h2>Menú<br>Salado</h2>
+          <div class="items">
+            <article class="item" style="--i:0"><div><h3>Baguette Español</h3><p>En su interior con jamón serrano, lechuga, fresa laminada y cherrys asados con salsa pesto.</p></div><span class="price">$140</span></article>
+            <article class="item" style="--i:1"><div><h3>Chilaquiles</h3><p>Verdes o rojos al gusto acompañados de una cama de frijoles, cebolla, crema y queso.</p><b>Proteínas:</b><ul><li>Arrachera</li><li>Pollo</li><li>Huevo al gusto</li></ul></div><span class="price">$135</span></article>
+            <article class="item" style="--i:2"><div><h3>Huevos rancheros</h3><p>Huevo estrellado al término de su preferencia, salsa verde o roja sobre una tortilla refrita acompañados de frijoles, cebolla, crema y queso.</p></div><span class="price">$90</span></article>
+          </div>
+        </section>
+
       </div>
-    </section>
+    </div>
+  </div>
 
-    <!-- FILTROS DE NAVEGACIÓN -->
-    <nav class="filter-bar" aria-label="Categorías del menú">
-      <button class="filter-btn active" data-filter="all">Todo el menú</button>
-      <button class="filter-btn" data-filter="salado">Salado</button>
-      <button class="filter-btn" data-filter="dulce">Dulce</button>
-      <button class="filter-btn" data-filter="bebidas">Bebidas</button>
-    </nav>
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <button class="tab on" role="tab" aria-selected="true">Portada</button>
+    <button class="tab" role="tab" aria-selected="false">Bebidas</button>
+    <button class="tab" role="tab" aria-selected="false">Dulce</button>
+    <button class="tab" role="tab" aria-selected="false">Salado</button>
+  </nav>
+</main>
 
-    <!-- MENÚ SALADO -->
-    <section class="arch-card menu-section reveal" data-category="salado">
-      <div class="arch-inner">
-        <div class="section-header">
-          <span>MENÚ</span>
-          <span>SALADO</span>
-          <div class="section-divider"></div>
-        </div>
+<script>
+(() => {
+  /* ---------- Decoración ---------- */
+  const greens = ['#a3ab5a','#8a9548','#bcc27a','#6f7d3d','#c9cf8c','#7b8a4a'];
+  const LEAF = 'M0 0C-6-4-22-6-20-20C-18-30-6-30 0-42C6-30 18-30 20-20C22-6 6-4 0 0Z';
+  const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
 
-        <div class="menu-list">
-          <article class="menu-item">
-            <div class="item-info">
-              <h2 class="item-title">Baguette Español</h2>
-              <p class="item-desc">
-                En su interior con jamón serrano, lechuga, fresa laminada y cherrys asados con salsa pesto.
-              </p>
-            </div>
-            <div class="item-price">$140</div>
-          </article>
+  const leaf = (r, x, y, rot, sc, i) => {
+    const c = greens[Math.floor(r() * greens.length)];
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)}) scale(${sc.toFixed(2)})">
+      <g class="grow" style="--d:${(0.2 + r() * 1.3).toFixed(2)}s"><g class="${i % 2 ? 'sway' : ''}" style="--sd:${(r() * 4).toFixed(2)}s">
+      <path d="${LEAF}" fill="${c}"/><path d="M0 0V-34" stroke="rgba(255,255,255,.3)" stroke-width="1.2" fill="none"/></g></g></g>`;
+  };
+  const flower = (r, x, y) => {
+    let s = '';
+    for (let k = 0; k < 6; k++) {
+      const a = r() * 6.28, d = r() * 10;
+      s += `<circle cx="${(x + Math.cos(a) * d).toFixed(1)}" cy="${(y + Math.sin(a) * d).toFixed(1)}" r="${(3 + r() * 4).toFixed(1)}" fill="${r() > .5 ? '#f6e3c3' : '#efd3a9'}"/>`;
+    }
+    return `<g class="grow" style="--d:${(1 + r()).toFixed(2)}s">${s}</g>`;
+  };
+  const stem = d => `<path d="${d}" stroke="#6f7d3d" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
 
-          <article class="menu-item">
-            <div class="item-info">
-              <h2 class="item-title">Chilaquiles</h2>
-              <p class="item-desc">
-                Verdes o rojos al gusto acompañados de una cama de frijoles, cebolla, crema y queso.
-              </p>
-              <div class="protein-box">
-                <strong>Proteínas a elegir:</strong>
-                <div class="protein-tags">
-                  <span class="tag">Arrachera</span>
-                  <span class="tag">Pollo</span>
-                  <span class="tag">Huevo al gusto</span>
-                </div>
-              </div>
-            </div>
-            <div class="item-price">$135</div>
-          </article>
+  const corner = (el, seed) => {
+    const r = rng(seed); let s = stem('M-10 70C50 60 100 30 175 -10') + stem('M-10 160C40 140 95 105 125 55') + stem('M-10 250C20 200 60 150 70 100');
+    for (let i = 0, n = 0; n < 36 && i < 400; i++) {
+      const x = r() * 300, y = r() * 300;
+      if (x + y > 320) continue;
+      s += leaf(r, x, y, r() * 360, 0.7 + r() * 0.9, n++);
+    }
+    for (let k = 0; k < 6; k++) { const x = r() * 200, y = r() * 200; if (x + y < 240) s += flower(r, x, y); }
+    el.innerHTML = s;
+  };
+  const side = (el, seed) => {
+    const r = rng(seed); let s = stem('M20 -10C70 200 10 400 60 600S30 800 50 910');
+    for (let i = 0; i < 44; i++) s += leaf(r, 140 * Math.pow(r(), 1.7), r() * 900, r() * 360, 0.7 + r() * 0.9, i);
+    for (let k = 0; k < 8; k++) s += flower(r, 120 * Math.pow(r(), 1.5), r() * 900);
+    el.innerHTML = s;
+  };
+  const top = (el, seed) => {
+    const r = rng(seed); let s = '';
+    for (let i = 0; i < 10; i++) {
+      const x0 = 40 + i * 100 + r() * 40, len = 50 + r() * 150;
+      s += `<path d="M${x0} -5C${x0 + 14} ${len * .3} ${x0 - 14} ${len * .6} ${x0 + 3} ${len}" stroke="#8fb06b" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>`;
+      for (let y = 18, k = 0; y < len; y += 22, k++) {
+        s += leaf(r, x0 + Math.sin(y / 30) * 7, y, (k % 2 ? 55 : -55) + r() * 20, 0.32 + r() * 0.16, k);
+      }
+    }
+    el.innerHTML = s;
+  };
+  corner(dTL, 7); corner(dBR, 19); side(dL, 31); side(dR, 47); top(dTop, 5);
 
-          <article class="menu-item">
-            <div class="item-info">
-              <h2 class="item-title">Huevos rancheros</h2>
-              <p class="item-desc">
-                Huevo estrellado al término de su preferencia, salsa verde o roja sobre una tortilla refrita acompañados de frijoles, cebolla, crema y queso.
-              </p>
-            </div>
-            <div class="item-price">$90</div>
-          </article>
-        </div>
-      </div>
-    </section>
+  addEventListener('pointermove', e => {
+    document.documentElement.style.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(3));
+    document.documentElement.style.setProperty('--my', (e.clientY / innerHeight - .5).toFixed(3));
+  }, { passive: true });
 
-    <!-- MENÚ DULCE -->
-    <section class="arch-card menu-section reveal" data-category="dulce">
-      <div class="arch-inner">
-        <div class="section-header">
-          <span>MENÚ</span>
-          <span>DULCE</span>
-          <div class="section-divider"></div>
-        </div>
+  /* ---------- Navegación ---------- */
+  const pages = [...document.querySelectorAll('.page')];
+  const tabs = [...document.querySelectorAll('.tab')];
+  const ids = pages.map(p => p.id);
+  const N = pages.length;
+  let cur = Math.max(0, ids.indexOf(location.hash.slice(1)));
+  let locked = false;
 
-        <div class="menu-list">
-          <article class="menu-item">
-            <div class="item-info">
-              <h2 class="item-title">Torre de hotcakes</h2>
-              <p class="item-desc">
-                Sabor de vainilla y chocolate (4 pzas) con capas de frosting de queso crema acompañados de salsa de frutos rojos o jarabe de chocolate y fruta natural.
-              </p>
-            </div>
-            <div class="item-price">$120</div>
-          </article>
-
-          <article class="menu-item">
-            <div class="item-info">
-              <h2 class="item-title">Waffles</h2>
-              <p class="item-desc">
-                De vainilla acompañados de frosting de queso crema, salsa de frutos rojos o jarabe de chocolate, fruta natural y bola de helado de vainilla.
-              </p>
-            </div>
-            <div class="item-price">$150</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- MENÚ BEBIDAS -->
-    <section class="arch-card menu-section reveal" data-category="bebidas">
-      <div class="arch-inner">
-        <div class="section-header">
-          <span>MENÚ</span>
-          <span>BEBIDAS</span>
-          <div class="section-divider"></div>
-        </div>
-
-        <div class="menu-list">
-          <article class="menu-item">
-            <div class="item-info">
-              <h2 class="item-title">Café de olla</h2>
-              <p class="item-desc">Taza con sabor tradicional, incluye refil.</p>
-            </div>
-            <div class="item-price">$40</div>
-          </article>
-
-          <article class="menu-item">
-            <div class="item-info">
-              <h2 class="item-title">Limonada de fresa</h2>
-              <p class="item-desc">Natural y refrescante.</p>
-            </div>
-            <div class="item-price">$60</div>
-          </article>
-
-          <article class="menu-item">
-            <div class="item-info">
-              <h2 class="item-title">Naranjada</h2>
-              <p class="item-desc">Extracto de naranja natural refrescante.</p>
-            </div>
-            <div class="item-price">$50</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <p>Nikté — Dónde florece el sabor</p>
-    </footer>
-
-  </main>
-
-  <script>
-    // 1. Animación de aparición al hacer scroll
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
-    // 2. Filtrado animado por categoría
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const menuSections = document.querySelectorAll('.menu-section');
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        const selected = btn.dataset.filter;
-
-        menuSections.forEach((section) => {
-          if (selected === 'all' || section.dataset.category === selected) {
-            section.classList.remove('hidden-section');
-            section.classList.remove('visible');
-            requestAnimationFrame(() => {
-              setTimeout(() => section.classList.add('visible'), 30);
-            });
-          } else {
-            section.classList.add('hidden-section');
-          }
-        });
-      });
+  const render = () => {
+    pages.forEach((p, i) => {
+      p.classList.toggle('active', i === cur);
+      p.classList.toggle('before', i < cur);
+      p.classList.toggle('after', i > cur);
+      p.inert = i !== cur;
     });
-  </script>
+    tabs.forEach((t, i) => { t.classList.toggle('on', i === cur); t.setAttribute('aria-selected', i === cur); });
+    document.body.dataset.view = cur === 0 ? 'cover' : 'menu';
+  };
+  const go = n => {
+    n = Math.max(0, Math.min(N - 1, n));
+    if (n === cur || locked) return;
+    locked = true; setTimeout(() => locked = false, 650);
+    cur = n; render();
+    history.replaceState(null, '', '#' + ids[n]);
+  };
+
+  tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+  document.getElementById('start').addEventListener('click', () => go(1));
+
+  const stage = document.getElementById('stage');
+  let sx = 0, sy = 0, down = false;
+  stage.addEventListener('pointerdown', e => { down = true; sx = e.clientX; sy = e.clientY; });
+  stage.addEventListener('pointerup', e => {
+    if (!down) return; down = false;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) go(cur + (dx < 0 ? 1 : -1));
+  });
+  stage.addEventListener('pointercancel', () => down = false);
+  addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(cur + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') go(cur - 1);
+  });
+  addEventListener('wheel', e => {
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (Math.abs(d) > 30) go(cur + (d > 0 ? 1 : -1));
+  }, { passive: true });
+
+  render();
+})();
+</script>
 </body>
 </html>
